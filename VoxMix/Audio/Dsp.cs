@@ -32,9 +32,9 @@ public sealed class Eq3
         {
             for (int c = 0; c < 2; c++)
             {
-                lo[c].SetLowShelf(sr, LoF, 1f, l);
-                mi[c].SetPeakingEq(sr, MidF, 0.8f, m);
-                hi[c].SetHighShelf(sr, HiF, 1f, h);
+                lo[c] = BiQuadFilter.LowShelf(sr, LoF, 1f, l);
+                mi[c] = BiQuadFilter.PeakingEQ(sr, MidF, 0.8f, m);
+                hi[c] = BiQuadFilter.HighShelf(sr, HiF, 1f, h);
             }
             aL = l; aM = m; aH = h;
         }
