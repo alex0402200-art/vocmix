@@ -1,0 +1,11 @@
+<UserControl x:Class="VoxMix.ToneSlider"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel Margin="0,0,0,4">
+    <DockPanel>
+      <TextBlock x:Name="Val" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource Mu}"/>
+      <TextBlock x:Name="Lbl" FontSize="12" Foreground="{StaticResource Mu}"/>
+    </DockPanel>
+    <Slider x:Name="S" Style="{StaticResource HSlider}" Margin="9,0" ValueChanged="S_ValueChanged"/>
+  </StackPanel>
+</UserControl>
