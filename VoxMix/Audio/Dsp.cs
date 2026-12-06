@@ -86,35 +86,51 @@ public sealed class Compressor
 /// <summary>Efek vokal: 0 = Studio, 1 = Gema (echo), 2 = Hall.</summary>
 public sealed class VoiceFx
 {
-    public volatile int Mode;
+    /// <summary>0 Bersih, 1 Studio, 2 Hall, 3 Gema, 4 Echo cepat, 5 Panggung</summary>
+    public volatile int Mode = 1;
     readonly Reverb studio, hall;
     readonly float[] dl, dr;
-    readonly int dlen;
+    readonly int dlen, d300, d150, d250;
     int dp;
 
     public VoiceFx(int sr)
     {
         studio = new Reverb(sr, 0.80f, 0.35f);
         hall = new Reverb(sr, 0.90f, 0.25f);
-        dlen = (int)(sr * 0.30f);
+        dlen = sr / 2;
+        d300 = (int)(sr * 0.30f);
+        d150 = (int)(sr * 0.15f);
+        d250 = (int)(sr * 0.25f);
         dl = new float[dlen];
         dr = new float[dlen];
     }
 
+    void Echo(float l, float r, int delay, float fb, out float wl, out float wr)
+    {
+        int rp = dp - delay;
+        if (rp < 0) rp += dlen;
+        float xl = dl[rp], xr = dr[rp];
+        dl[dp] = l + xl * fb;
+        dr[dp] = r + xr * fb;
+        if (++dp >= dlen) dp = 0;
+        wl = xl; wr = xr;
+    }
+
     public void Process(float l, float r, out float wl, out float wr)
     {
-        int m = Mode;
-        if (m == 1)
+        switch (Mode)
         {
-            float xl = dl[dp], xr = dr[dp];
-            dl[dp] = l + xl * 0.45f;
-            dr[dp] = r + xr * 0.45f;
-            if (++dp >= dlen) dp = 0;
-            wl = xl; wr = xr;
-        }
-        else
-        {
-            (m == 2 ? hall : studio).Process((l + r) * 0.5f, out wl, out wr);
+            case 1: studio.Process((l + r) * 0.5f, out wl, out wr); break;
+            case 2: hall.Process((l + r) * 0.5f, out wl, out wr); break;
+            case 3: Echo(l, r, d300, 0.45f, out wl, out wr); break;
+            case 4: Echo(l, r, d150, 0.30f, out wl, out wr); break;
+            case 5:
+                hall.Process((l + r) * 0.5f, out float hl, out float hr);
+                Echo(l, r, d250, 0.35f, out float el, out float er);
+                wl = hl * 0.8f + el * 0.5f;
+                wr = hr * 0.8f + er * 0.5f;
+                break;
+            default: wl = 0f; wr = 0f; break;
         }
     }
 
