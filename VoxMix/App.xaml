@@ -8,7 +8,7 @@
     <SolidColorBrush x:Key="Bd" Color="#2F3238"/>
     <SolidColorBrush x:Key="Tx" Color="#E8EAED"/>
     <SolidColorBrush x:Key="Mu" Color="#9AA0A6"/>
-    <SolidColorBrush x:Key="Ac" Color="#2DD4BF"/>
+    <SolidColorBrush x:Key="Ac" Color="#5B9DFF"/>
     <SolidColorBrush x:Key="Rd" Color="#FF5A5F"/>
 
     <!-- Tombol biasa -->

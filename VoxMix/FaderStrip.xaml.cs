@@ -17,7 +17,7 @@ public partial class FaderStrip : UserControl
     public void SetLevel(double l)
     {
         double h = MeterBox.ActualHeight;
-        Cover.Height = Math.Max(0, (1 - Math.Clamp(l, 0, 1)) * h);
+        Cover.Height = Math.Max(0, (1 - Math.Clamp(l, 0, 1)) * h) + 1;
     }
 
     void S_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)

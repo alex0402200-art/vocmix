@@ -23,7 +23,7 @@
             <GradientStop Color="#FF4FA3" Offset="1"/>
           </LinearGradientBrush>
         </Border.Background>
-        <Rectangle x:Name="Cover" Fill="Black" VerticalAlignment="Top" Height="999"/>
+        <Rectangle x:Name="Cover" Fill="Black" VerticalAlignment="Top" Margin="0,-1,0,0" Height="999"/>
       </Border>
       <Slider x:Name="S" Grid.Column="1" Orientation="Vertical" Minimum="0" Maximum="100" Value="60"
               Style="{StaticResource VSlider}" HorizontalAlignment="Center" Width="40"

@@ -3,17 +3,17 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
         xmlns:local="clr-namespace:VoxMix"
-        Title="VoxMix - Mixer Karaoke" Width="1280" Height="760" MinWidth="1000" MinHeight="680"
-        Background="Black" FontFamily="Segoe UI" FontSize="14"
+        Title="VoxMix - Mixer Karaoke" Width="1280" Height="720" MinWidth="1000" MinHeight="560"
+        WindowState="Maximized" Background="Black" FontFamily="Segoe UI" FontSize="14"
         TextElement.Foreground="{StaticResource Tx}">
-  <Grid Margin="16">
+  <Grid Margin="14">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="*"/>
       <ColumnDefinition Width="Auto"/>
     </Grid.ColumnDefinitions>
 
-    <!-- KIRI: layar YouTube + pengaturan -->
-    <Grid Grid.Column="0" Margin="0,0,16,0">
+    <!-- KIRI: layar YouTube + input/output -->
+    <Grid Grid.Column="0" Margin="0,0,14,0">
       <Grid.RowDefinitions>
         <RowDefinition Height="*"/>
         <RowDefinition Height="Auto"/>
@@ -22,133 +22,139 @@
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
 
-      <Border Grid.Row="0" BorderBrush="{StaticResource Bd}" BorderThickness="1" Background="Black">
+      <Border Grid.Row="0" BorderBrush="{StaticResource Bd}" BorderThickness="1" Background="Black" MinHeight="120">
         <wv2:WebView2 x:Name="Web"/>
       </Border>
 
-      <Grid Grid.Row="1" Margin="0,10,0,0">
+      <Grid Grid.Row="1" Margin="0,8,0,0">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <TextBox x:Name="UrlBox" Height="38" VerticalContentAlignment="Center" Padding="8,0"
+        <TextBox x:Name="UrlBox" Height="36" VerticalContentAlignment="Center" Padding="8,0"
                  Background="{StaticResource Pn}" Foreground="{StaticResource Tx}"
                  BorderBrush="#3A3F48" CaretBrush="White" KeyDown="UrlBox_KeyDown"
                  ToolTip="Tempel tautan YouTube, atau ketik judul lagu untuk mencari"/>
-        <Button Grid.Column="1" Content="Putar" Style="{StaticResource Go}" Margin="8,0,0,0" Click="Go_Click"/>
+        <Button Grid.Column="1" Content="Putar" Style="{StaticResource Go}" Height="36" Margin="8,0,0,0" Click="Go_Click"/>
       </Grid>
 
+      <!-- Tombol Input / Output -->
       <Grid Grid.Row="2" Margin="0,8,0,0">
         <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="*"/>
-          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="8"/>
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="Mic" VerticalAlignment="Center" Margin="0,0,8,0"/>
-        <ComboBox x:Name="MicCombo" Grid.Column="1" Height="30" DisplayMemberPath="Name" VerticalContentAlignment="Center"/>
-        <TextBlock Grid.Column="2" Text="Keluar" VerticalAlignment="Center" Margin="12,0,8,0"/>
-        <ComboBox x:Name="OutCombo" Grid.Column="3" Height="30" DisplayMemberPath="Name" VerticalContentAlignment="Center"/>
-        <CheckBox x:Name="MonoCheck" Grid.Column="4" Content="Mic mono" IsChecked="True" Margin="12,0,0,0"
+        <Button x:Name="InBtn" Style="{StaticResource Btn}" Height="36" Click="In_Click" ToolTip="Pilih input vokal (mic / soundcard / audio interface)">
+          <TextBlock x:Name="InTxt" TextTrimming="CharacterEllipsis"/>
+        </Button>
+        <Button x:Name="OutBtn" Grid.Column="2" Style="{StaticResource Btn}" Height="36" Click="Out_Click" ToolTip="Pilih output hasil mix">
+          <TextBlock x:Name="OutTxt" TextTrimming="CharacterEllipsis"/>
+        </Button>
+        <CheckBox x:Name="MonoCheck" Grid.Column="3" Content="Mic mono" IsChecked="True" Margin="12,0,0,0"
                   VerticalAlignment="Center" Foreground="{StaticResource Tx}" Click="Mono_Click"/>
       </Grid>
 
+      <!-- Musik dari laptop -->
       <Grid Grid.Row="3" Margin="0,8,0,0">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="Auto"/>
-          <ColumnDefinition Width="Auto"/>
-          <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="Musik" VerticalAlignment="Center" Margin="0,0,8,0"/>
-        <ComboBox x:Name="SourceCombo" Grid.Column="1" Width="200" Height="30" VerticalContentAlignment="Center"
-                  SelectedIndex="0" SelectionChanged="Source_Changed">
-          <ComboBoxItem Content="File lokal (mp3, wav)"/>
-          <ComboBoxItem Content="Audio YouTube (loopback)"/>
-        </ComboBox>
-        <Button Grid.Column="2" Content="Buka file" Style="{StaticResource Btn}" Height="30" Margin="8,0,0,0" Click="Open_Click"/>
-        <Button x:Name="PlayBtn" Grid.Column="3" Content="Putar" Style="{StaticResource Btn}" Height="30" Width="64" Margin="6,0,0,0" Click="Play_Click"/>
-        <Button Grid.Column="4" Content="Stop" Style="{StaticResource Btn}" Height="30" Margin="6,0,0,0" Click="StopFile_Click"/>
-        <TextBlock x:Name="FileTxt" Grid.Column="5" Margin="12,0,0,0" VerticalAlignment="Center"
+        <Button Content="Buka file musik" Style="{StaticResource Btn}" Height="32" Click="Open_Click"/>
+        <Button x:Name="PlayBtn" Grid.Column="1" Content="Putar" Style="{StaticResource Btn}" Height="32" Width="64" Margin="6,0,0,0" Click="Play_Click"/>
+        <Button Grid.Column="2" Content="Stop" Style="{StaticResource Btn}" Height="32" Margin="6,0,0,0" Click="StopFile_Click"/>
+        <TextBlock x:Name="FileTxt" Grid.Column="3" Margin="12,0,0,0" VerticalAlignment="Center"
                    Foreground="{StaticResource Mu}" TextTrimming="CharacterEllipsis" Text="Belum ada file"/>
       </Grid>
 
-      <Grid Grid.Row="4" Margin="0,10,0,0">
+      <Grid Grid.Row="4" Margin="0,8,0,0">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Button x:Name="StartBtn" Content="Mulai Mixer" Style="{StaticResource Go}" Width="150" Height="42" Click="Start_Click"/>
+        <Button x:Name="StartBtn" Content="Mulai Mixer" Style="{StaticResource Go}" Width="150" Height="40" Click="Start_Click"/>
         <TextBlock x:Name="ClipTxt" Grid.Column="1" Text="CLIP" Foreground="{StaticResource Rd}" FontWeight="Bold"
                    VerticalAlignment="Center" Margin="12,0,0,0" Visibility="Hidden"/>
         <TextBlock x:Name="Status" Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"
                    Foreground="{StaticResource Mu}" FontSize="12"
-                   Text="Pakai headphone supaya tidak berdengung. Pilih Mic dan Keluar, lalu klik Mulai Mixer."/>
+                   Text="Pakai headphone supaya tidak berdengung. Pilih Input dan Output, lalu klik Mulai Mixer."/>
       </Grid>
     </Grid>
 
-    <!-- KANAN: tiga jalur mixer -->
-    <StackPanel Grid.Column="1" Orientation="Horizontal">
+    <!-- KANAN: tiga jalur mixer (bisa digulir kalau layar pendek, tidak terpotong) -->
+    <ScrollViewer Grid.Column="1" Width="612" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <Grid Grid.IsSharedSizeScope="True">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="190"/>
+          <ColumnDefinition Width="10"/>
+          <ColumnDefinition Width="190"/>
+          <ColumnDefinition Width="10"/>
+          <ColumnDefinition Width="190"/>
+        </Grid.ColumnDefinitions>
 
-      <Border Width="190" Margin="0,0,10,0" Background="{StaticResource Pn}" BorderBrush="{StaticResource Bd}"
-              BorderThickness="1" CornerRadius="12" Padding="12">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="200"/>
-            <RowDefinition Height="*"/>
-          </Grid.RowDefinitions>
-          <TextBlock Text="Musik" FontSize="16" FontWeight="Bold"/>
-          <StackPanel Grid.Row="1" Margin="0,10,0,0">
-            <local:ToneSlider x:Name="MusicHi" Label="Treble" Changed="Param_Changed"/>
-            <local:ToneSlider x:Name="MusicMid" Label="Mid" Changed="Param_Changed"/>
-            <local:ToneSlider x:Name="MusicLo" Label="Bass" Changed="Param_Changed"/>
-          </StackPanel>
-          <local:FaderStrip x:Name="MusicFader" Grid.Row="2" Value="0.6" Changed="Param_Changed"/>
-        </Grid>
-      </Border>
+        <Border Grid.Column="0" Background="{StaticResource Pn}" BorderBrush="{StaticResource Bd}"
+                BorderThickness="1" CornerRadius="12" Padding="12">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto" SharedSizeGroup="Top"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Musik" FontSize="16" FontWeight="Bold"/>
+            <StackPanel Grid.Row="1" Margin="0,8,0,0">
+              <local:ToneSlider x:Name="MusicHi" Label="Treble" Changed="Param_Changed"/>
+              <local:ToneSlider x:Name="MusicMid" Label="Mid" Changed="Param_Changed"/>
+              <local:ToneSlider x:Name="MusicLo" Label="Bass" Changed="Param_Changed"/>
+            </StackPanel>
+            <local:FaderStrip MinHeight="150" x:Name="MusicFader" Grid.Row="2" Value="0.6" Changed="Param_Changed"/>
+          </Grid>
+        </Border>
 
-      <Border Width="190" Margin="0,0,10,0" Background="{StaticResource Pn}" BorderBrush="{StaticResource Bd}"
-              BorderThickness="1" CornerRadius="12" Padding="12">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="200"/>
-            <RowDefinition Height="*"/>
-          </Grid.RowDefinitions>
-          <TextBlock Text="Mic (vokal)" FontSize="16" FontWeight="Bold"/>
-          <StackPanel Grid.Row="1" Margin="0,10,0,0">
-            <local:ToneSlider x:Name="MicHi" Label="Treble" Changed="Param_Changed"/>
-            <local:ToneSlider x:Name="MicMid" Label="Mid" Changed="Param_Changed"/>
-            <local:ToneSlider x:Name="MicLo" Label="Bass" Changed="Param_Changed"/>
-            <local:ToneSlider x:Name="MicComp" Label="Kompres" Unit="%" Minimum="0" Maximum="100" Value="40" Changed="Param_Changed"/>
-          </StackPanel>
-          <local:FaderStrip x:Name="MicFader" Grid.Row="2" Value="0.75" Changed="Param_Changed"/>
-        </Grid>
-      </Border>
+        <Border Grid.Column="2" Background="{StaticResource Pn}" BorderBrush="{StaticResource Bd}"
+                BorderThickness="1" CornerRadius="12" Padding="12">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto" SharedSizeGroup="Top"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Mic (vokal)" FontSize="16" FontWeight="Bold"/>
+            <StackPanel Grid.Row="1" Margin="0,8,0,0">
+              <local:ToneSlider x:Name="MicHi" Label="Treble" Changed="Param_Changed"/>
+              <local:ToneSlider x:Name="MicMid" Label="Mid" Changed="Param_Changed"/>
+              <local:ToneSlider x:Name="MicLo" Label="Bass" Changed="Param_Changed"/>
+              <local:ToneSlider x:Name="MicComp" Label="Kompres" Unit="%" Minimum="0" Maximum="100" Value="40" Changed="Param_Changed"/>
+            </StackPanel>
+            <local:FaderStrip MinHeight="150" x:Name="MicFader" Grid.Row="2" Value="0.75" Changed="Param_Changed"/>
+          </Grid>
+        </Border>
 
-      <Border Width="190" Background="{StaticResource Pn}" BorderBrush="{StaticResource Bd}"
-              BorderThickness="1" CornerRadius="12" Padding="12">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="200"/>
-            <RowDefinition Height="*"/>
-          </Grid.RowDefinitions>
-          <TextBlock Text="Mode FX" FontSize="16" FontWeight="Bold"/>
-          <StackPanel Grid.Row="1" Margin="0,10,0,0">
-            <ToggleButton x:Name="FxStudio" Content="Studio" Style="{StaticResource Chip}" IsChecked="True" Margin="0,0,0,6" Click="Fx_Click"/>
-            <ToggleButton x:Name="FxEcho" Content="Gema" Style="{StaticResource Chip}" Margin="0,0,0,6" Click="Fx_Click"/>
-            <ToggleButton x:Name="FxHall" Content="Hall" Style="{StaticResource Chip}" Click="Fx_Click"/>
-          </StackPanel>
-          <local:FaderStrip x:Name="FxFader" Grid.Row="2" Value="0.5" Changed="Param_Changed"/>
-        </Grid>
-      </Border>
+        <Border Grid.Column="4" Background="{StaticResource Pn}" BorderBrush="{StaticResource Bd}"
+                BorderThickness="1" CornerRadius="12" Padding="12">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto" SharedSizeGroup="Top"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Mode FX" FontSize="16" FontWeight="Bold"/>
+            <StackPanel Grid.Row="1" Margin="0,8,0,0">
+              <Button x:Name="FxBtn" Style="{StaticResource Btn}" Height="44" Click="Fx_Click">
+                <TextBlock x:Name="FxTxt" TextTrimming="CharacterEllipsis"/>
+              </Button>
+              <TextBlock Text="Ketuk untuk memilih efek vokal" Margin="0,8,0,0" FontSize="12"
+                         Foreground="{StaticResource Mu}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <local:FaderStrip MinHeight="150" x:Name="FxFader" Grid.Row="2" Value="0.5" Changed="Param_Changed"/>
+          </Grid>
+        </Border>
 
-    </StackPanel>
+      </Grid>
+    </ScrollViewer>
   </Grid>
 </Window>
